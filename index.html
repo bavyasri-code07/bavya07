@@ -1,1054 +1,529 @@
-<!DOCTYPE html>
+DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bavya Sri | BCA Student & Digital Creator</title>
+<meta name="description" content="Bavya Sri - BCA First Year Student interested in programming, web development, artificial intelligence and creative digital projects.">
+<style>
+:root{--blue:#3b82f6;--cyan:#22d3ee;--text:#e8f0ff;--muted:#8fa3c4;--card:rgba(6,12,30,.62);--line:rgba(59,130,246,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:#000;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 
-    <title>Bavya Sri | BCA Student & Digital Creator</title>
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-weight:700;font-size:1.2rem;color:var(--blue)}
+.nav-links{display:flex;gap:6px;font-size:.85rem;color:var(--muted)}
+.nav-links a{padding:6px 14px;border-radius:99px;transition:background .25s,color .25s}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{background:var(--blue);color:#fff;box-shadow:0 0 18px rgba(59,130,246,.7)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;font-size:1.3rem;border-radius:8px;padding:2px 10px;cursor:pointer}
+.mobile-menu{display:none;position:fixed;top:62px;left:0;right:0;z-index:49;flex-direction:column;background:rgba(0,0,0,.94);backdrop-filter:blur(14px);padding:8px 6%}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 0;border-bottom:1px solid var(--line)}
 
-    <meta name="description"
-        content="Bavya Sri - BCA First Year Student interested in programming, web development, artificial intelligence and creative digital projects.">
+/* LAYOUT */
+section{padding:90px 6%;max-width:1100px;margin:auto}
+.section-heading{margin-bottom:30px}
+.section-heading h2{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15;text-shadow:0 0 28px rgba(59,130,246,.55)}
+.section-heading p{color:var(--muted);margin-top:10px;max-width:60ch}
+.reveal{opacity:0;transform:translateY(40px) rotateX(10deg);transform-origin:top;transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 
-    <link rel="stylesheet" href="style.css">
+/* CARD */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s;box-shadow:0 20px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.card:hover{box-shadow:0 20px 50px rgba(59,130,246,.25),inset 0 1px 0 rgba(255,255,255,.1)}
+.card>*{transform:translateZ(20px)}
+.card h3{font-size:1.25rem;margin-bottom:6px}
+.card p{color:var(--muted)}
+.card p+p{margin-top:10px}
+.tag{display:inline-block;font-size:.78rem;padding:3px 12px;border-radius:99px;background:rgba(59,130,246,.16);border:1px solid var(--line);color:#bcd4ff;margin-bottom:10px}
+
+.btn{display:inline-block;padding:11px 26px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent;color:#fff;transition:transform .15s,box-shadow .2s}
+.btn.primary{background:var(--blue);box-shadow:0 0 22px rgba(59,130,246,.55)}
+.btn.secondary{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25)}
+.btn.white{background:#fff;color:#000;box-shadow:0 0 24px rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding-top:100px}
+.greet{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:clamp(1rem,4.6vw,1.9rem);margin-bottom:26px}
+.cursor{display:inline-block;width:.55ch;background:var(--text);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{font-size:clamp(2.8rem,12vw,6rem);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-shadow:0 0 40px rgba(59,130,246,.35)}
+.hero h1 span{background:linear-gradient(90deg,#4f8cff,#3b82f6 50%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero-description{max-width:44ch;margin:18px auto 28px;color:#cfe0ff}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* EDUCATION */
+.education-card{display:flex;gap:18px;align-items:flex-start}
+.education-icon{font-size:2rem;flex:none}
+.education-label{font-size:.78rem;color:var(--cyan);letter-spacing:.08em}
+.education-card h4{font-weight:500;color:#bcd4ff;margin-bottom:8px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.skill-card{text-align:center;padding:24px 16px}
+.skill-icon{width:58px;height:58px;margin:0 auto 14px;display:grid;place-items:center;border-radius:15px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 0 22px rgba(59,130,246,.5),0 7px 0 #1e3a8a}
+.skill-card h3{font-size:1.05rem}
+.skill-card p{font-size:.88rem}
+
+/* PROJECTS + CERTIFICATES */
+.projects-list{display:grid;gap:20px}
+.project-card{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.project-card h3{font-size:1.3rem}
+
+/* CUBE */
+.cube-card{margin-top:26px;text-align:center;padding:14px 14px 18px}
+#cube{width:100%;height:300px;display:block;touch-action:none;cursor:grab}
+#cube:active{cursor:grabbing}
+.cube-hint{color:var(--muted);font-size:.88rem}
+
+/* CURRENT WORK */
+.current-work-card{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.active-badge{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:#86efac;margin-bottom:10px}
+.active-badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.work-role{display:block;color:var(--cyan);font-weight:600}
+.work-year{display:block;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.work-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.work-tags span{font-size:.82rem;padding:5px 12px;border-radius:99px;background:rgba(59,130,246,.14);border:1px solid var(--line);color:#bcd4ff}
+.work-visual{display:grid;place-items:center;perspective:900px;min-height:230px}
+.work-logo-card{text-align:center;padding:30px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(59,130,246,.3),rgba(6,12,30,.7));border:1px solid var(--line);box-shadow:0 30px 50px rgba(0,0,0,.6),0 0 50px rgba(59,130,246,.3);animation:tilt3d 8s ease-in-out infinite}
+.lw-logo{width:74px;height:74px;margin:0 auto 12px;display:grid;place-items:center;font-size:1.7rem;font-weight:800;border-radius:20px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 0 24px rgba(59,130,246,.6),0 8px 0 #1e3a8a}
+@keyframes tilt3d{0%,100%{transform:rotateY(-18deg) rotateX(6deg)}50%{transform:rotateY(18deg) rotateX(-6deg) translateY(-8px)}}
+
+/* CONTACT + MESSAGE */
+.contact-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.contact-item{display:flex;align-items:center;gap:16px;padding:20px 22px}
+.contact-icon{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:13px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 0 18px rgba(59,130,246,.5)}
+.contact-item span{display:block;font-size:.8rem;color:var(--muted)}
+.contact-item strong{word-break:break-all}
+.msg-card{margin-top:34px;max-width:640px;margin-inline:auto}
+.msg-card label{display:block;font-size:.88rem;color:#bcd4ff}
+.msg-card input,.msg-card textarea{width:100%;padding:13px 15px;margin:6px 0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit}
+.msg-card textarea{min-height:130px;resize:vertical}
+.msg-card input:focus,.msg-card textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+#msgNote{margin-top:12px;color:#86efac;font-size:.9rem}
+
+/* CERTIFICATE VIEWER */
+.lightbox{position:fixed;inset:0;z-index:100;display:none;place-items:start center;overflow:auto;padding:18px;perspective:1200px;background:radial-gradient(900px 600px at 50% 0,rgba(30,64,175,.5),rgba(0,0,0,.97))}
+.lightbox.open{display:grid}
+.lb-box{width:min(920px,100%);padding:30px 0;text-align:center}
+.lb-box h3{font-size:clamp(1.4rem,5vw,2.1rem);margin:10px 0 4px;text-shadow:0 0 28px rgba(59,130,246,.55)}
+.lb-box p{color:var(--muted)}
+.lb-frame{margin:22px 0;padding:14px;border-radius:22px;background:rgba(6,12,30,.65);border:1px solid var(--line);box-shadow:0 30px 70px rgba(59,130,246,.3)}
+.lb-frame img{width:100%;display:block;border-radius:14px}
+.lb-frame img.pop{animation:pop .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:rotateY(-70deg) scale(.8)}to{opacity:1;transform:none}}
+#lbErr{display:none;color:#fca5a5;margin-top:10px}
+.lb-nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 6% 50px}
+
+@media(max-width:860px){
+ .nav-links{display:none}.menu-btn{display:block}
+ .current-work-card{grid-template-columns:1fr}
+ section{padding:70px 5%}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
-
 <body>
 
-    <!-- =====================================================
-         ANIMATED BACKGROUND
-    ====================================================== -->
-
-    <div class="background">
-        <div class="stars"></div>
-        <div class="stars stars-two"></div>
-
-        <div class="blue-glow glow-one"></div>
-        <div class="blue-glow glow-two"></div>
-
-        <div class="background-grid"></div>
-    </div>
-
-
-    <!-- =====================================================
-         NAVIGATION
-    ====================================================== -->
-
-    <header class="navbar">
-
-        <a href="#home" class="logo">
-            <span>B</span>
-            Bavya Sri
-        </a>
-
-        <nav class="nav-links">
-
-            <a href="#home">Home</a>
-
-            <a href="#about">About</a>
-
-            <a href="#education">Education</a>
-
-            <a href="#skills">Skills</a>
-
-            <a href="#projects">Projects</a>
-
-            <a href="#current-work">Current Work</a>
-
-            <a href="#certificates">Certificates</a>
-
-            <a href="#contact">Contact</a>
-
-        </nav>
-
-        <button class="menu-btn" id="menuBtn">
-            ☰
-        </button>
-
-    </header>
-
-
-    <!-- =====================================================
-         MOBILE MENU
-    ====================================================== -->
-
-    <div class="mobile-menu" id="mobileMenu">
-
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#current-work">Current Work</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#contact">Contact</a>
-
-    </div>
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
-    <main>
-
-
-        <!-- =================================================
-             HOME
-        ================================================== -->
-
-        <section id="home" class="hero">
-
-            <div class="hero-content">
-
-                <div class="welcome-badge">
-                    <span></span>
-                    Welcome to My Portfolio
-                </div>
-
-
-                <!-- ROUND PROFILE PHOTO -->
-
-                <div class="profile-container">
-
-                    <div class="profile-orbit"></div>
-
-                    <div class="profile-frame">
-
-                        <img
-                            src="amma.jpg"
-                            alt="Bavya Sri"
-                            class="profile-photo"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <p class="hero-small">
-                    BCA FIRST YEAR STUDENT
-                </p>
-
-
-                <h1>
-                    Bavya <span>Sri</span>
-                </h1>
-
-
-                <h2>
-                    BCA First Year Student
-                </h2>
-
-
-                <p class="hero-description">
-
-                    Learning Computer Science, Programming,
-                    Web Development and Artificial Intelligence.
-
-                </p>
-
-
-                <div class="hero-buttons">
-
-                    <a href="#about" class="primary-btn">
-                        Explore My Portfolio
-                    </a>
-
-                    <a href="#contact" class="secondary-btn">
-                        Contact Me
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             ABOUT
-        ================================================== -->
-
-        <section id="about" class="section">
-
-            <div class="section-heading">
-
-                <span>01 — ABOUT</span>
-
-                <h2>About Me</h2>
-
-            </div>
-
-
-            <div class="glass-card about-card">
-
-                <div class="card-number">
-                    01
-                </div>
-
-                <h3>
-                    Hi, I am Bavya Sri.
-                </h3>
-
-                <p>
-
-                    I am a BCA first year student at
-                    DON BOSCO COLLEGE,Dharmapuri
-                    who is interested in computer programming,
-                    web development and artificial intelligence.
-
-                </p>
-
-                <p>
-
-                    I enjoy learning AI, exploring new technologies
-                    and creating creative projects while improving
-                    my technological skills step by step.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             EDUCATION
-        ================================================== -->
-
-        <section id="education" class="section">
-
-            <div class="section-heading">
-
-                <span>02 — EDUCATION</span>
-
-                <h2>Education</h2>
-
-            </div>
-
-
-            <div class="education-grid">
-
-
-                <!-- BCA -->
-
-                <div class="glass-card education-card">
-
-                    <div class="education-icon">
-                        🎓
-                    </div>
-
-                    <div>
-
-                        <span class="education-label">
-                            CURRENTLY STUDYING
-                        </span>
-
-                        <h3>
-                            BCA — First Year
-                        </h3>
-
-                        <h4>
-                            Dharmapuri
-                        </h4>
-
-                        <p>
-
-                            Currently pursuing Bachelor of
-                            Computer Applications and learning
-                            programming, computer fundamentals
-                            and web technology.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- COMPUTER COURSE -->
-
-                <div class="glass-card education-card">
-
-                    <div class="education-icon">
-                        💻
-                    </div>
-
-                    <div>
-
-                        <span class="education-label">
-                            HDCA--COMPLETED
-                        </span>
-
-                        <h3>
-                            Computer Application & Software Skills
-                        </h3>
-
-                        <h4>
-                            CSC Computer Software College,
-                            Dharmapuri
-                        </h4>
-
-                        <p>
-
-                            Completed computer application training
-                            and gained knowledge in computer
-                            applications and software skills.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             SKILLS
-        ================================================== -->
-
-        <section id="skills" class="section">
-
-            <div class="section-heading">
-
-                <span>03 — SKILLS</span>
-
-                <h2>My Skills</h2>
-
-            </div>
-
-
-            <div class="skills-grid">
-
-
-                <!-- HTML -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        HTML
-                    </div>
-
-                    <h3>HTML</h3>
-
-                    <p>
-                        Web page structure and development
-                    </p>
-
-                </div>
-
-
-                <!-- CSS -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        CSS
-                    </div>
-
-                    <h3>CSS</h3>
-
-                    <p>
-                        Creative UI and responsive design
-                    </p>
-
-                </div>
-
-
-                <!-- JAVASCRIPT -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        JS
-                    </div>
-
-                    <h3>JavaScript</h3>
-
-                    <p>
-                        Interactive web experiences
-                    </p>
-
-                </div>
-
-
-                <!-- C -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        C
-                    </div>
-
-                    <h3>C</h3>
-
-                    <p>
-                        Programming fundamentals
-                    </p>
-
-                </div>
-
-
-                <!-- C++ -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        C++
-                    </div>
-
-                    <h3>C++</h3>
-
-                    <p>
-                        Programming and problem solving
-                    </p>
-
-                </div>
-
-
-                <!-- PYTHON -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        PY
-                    </div>
-
-                    <h3>Python</h3>
-
-                    <p>
-                        Programming and learning projects
-                    </p>
-
-                </div>
-
-
-                <!-- AI -->
-
-                <div class="skill-card">
-
-                    <div class="skill-icon">
-                        AI
-                    </div>
-
-                    <h3>Artificial Intelligence</h3>
-
-                    <p>
-                        AI learning and exploring new technologies
-                    </p>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             PROJECTS
-        ================================================== -->
-
-        <section id="Project" class="section">
-
-            <div class="section-heading">
-
-                <span>04 — PROJECTS</span>
-
-                <h2>My Projects</h2>
-
-                <p>
-                    Creative web projects and interactive applications
-                    I have built while learning.
-                </p>
-
-            </div>
-
-
-            <div class="projects-list">
-
-
-                <!-- PROJECT 01 -->
-
-                <div class="project-card">
-
-                    <div class="project-left">
-
-                        <span class="project-number">
-                            01
-                        </span>
-
-                        <div>
-
-                            <span class="project-type">
-                                WEB GAME
-                            </span>
-
-                            <h3>
-                                Kuil2game.html
-                            </h3>
-
-                            <p>
-                                An interactive browser-based game
-                                project created using web technologies.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <a
-                        href="kuil2game.html"
-                        class="project-button"
-                    >
-                        Open Project →
-                    </a>
-
-                </div>
-
-
-
-                <!-- PROJECT 02 -->
-
-                <div class="project-card">
-
-                    <div class="project-left">
-
-                        <span class="project-number">
-                            02
-                        </span>
-
-                        <div>
-
-                            <span class="project-type">
-                                CREATIVE GAME
-                            </span>
-
-                            <h3>
-                                Makeup Game
-                            </h3>
-
-                            <p>
-                                A creative interactive game project
-                                developed as a web experience.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <a
-                        href="mackup.html"
-                        class="project-button"
-                    >
-                        Open Project →
-                    </a>
-
-                </div>
-
-
-
-                <!-- PROJECT 03 -->
-
-                <div class="project-card">
-
-                    <div class="project-left">
-
-                        <span class="project-number">
-                            03
-                        </span>
-
-                        <div>
-
-                            <span class="project-type">
-                                WEB APPLICATION
-                            </span>
-
-                            <h3>
-                                Calculator
-                            </h3>
-
-                            <p>
-                                An interactive calculator created
-                                using HTML, CSS and JavaScript.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <a
-                        href="calc.html"
-                        class="project-button"
-                    >
-                        Open Project →
-                    </a>
-
-                </div>
-
-
-
-                <!-- PROJECT 04 -->
-
-                <div class="project-card">
-
-                    <div class="project-left">
-
-                        <span class="project-number">
-                            04
-                        </span>
-
-                        <div>
-
-                            <span class="project-type">
-                                AI / WEB PROJECT
-                            </span>
-
-                            <h3>
-                                AI Game
-                            </h3>
-
-                            <p>
-                                An interactive AI-based creative
-                                web project.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <a
-                        href="ai-game.html"
-                        class="project-button"
-                    >
-                        Open Project →
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             CURRENT WORK
-        ================================================== -->
-
-        <section id="current-work" class="section">
-
-            <div class="section-heading">
-
-                <span>05 — CURRENT WORK</span>
-
-                <h2>Little Wish Digital</h2>
-
-            </div>
-
-
-            <div class="current-work-card">
-
-
-                <div class="current-work-content">
-
-                    <div class="active-badge">
-
-                        <span></span>
-
-                        CURRENTLY ACTIVE
-
-                    </div>
-
-
-                    <span class="work-role">
-                        Founder & Digital Creator
-                    </span>
-
-
-                    <span class="work-year">
-                        2026 — Present
-                    </span>
-
-
-                    <h3>
-                        Little Wish Digital
-                    </h3>
-
-
-                    <p>
-
-                        I am currently running my own digital
-                        creativity business alongside my BCA studies.
-
-                    </p>
-
-
-                    <p>
-
-                        I create personalized websites, digital
-                        invitations, memory websites and creative
-                        digital content based on client requirements.
-
-                    </p>
-
-
-                    <div class="work-tags">
-
-                        <span>Personalized Websites</span>
-
-                        <span>Digital Invitations</span>
-
-                        <span>Memory Websites</span>
-
-                        <span>Digital Content</span>
-
-                    </div>
-
-
-                    <a
-                        href="https://www.instagram.com/little.Wish.digital/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="instagram-button"
-                    >
-                        Visit Little Wish Digital →
-                    </a>
-
-                </div>
-
-
-                <div class="work-visual">
-
-                    <div class="work-glow"></div>
-
-                    <div class="work-logo-card">
-
-                        <div class="lw-logo">
-                            LW
-                        </div>
-
-                        <h4>
-                            Little Wish Digital
-                        </h4>
-
-                        <p>
-                            Beautiful Memories,
-                            Beautifully Digital.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             CERTIFICATES
-        ================================================== -->
-
-        <section id="certificates" class="section">
-
-            <div class="section-heading">
-
-                <span>06 — CERTIFICATES</span>
-
-                <h2>My Certificates</h2>
-
-                <p>
-                    Certificates from my computer learning journey.
-                </p>
-
-            </div>
-
-
-            <div class="certificate-grid">
-
-
-                <!-- HTCA -->
-
-                <div class="certificate-card">
-
-                    <div class="certificate-top">
-
-                        <span class="certificate-number">
-                            01
-                        </span>
-
-                        <span class="certificate-status">
-                           HDCA COMPLETED
-                        </span>
-
-                    </div>
-
-
-                    <div class="certificate-icon">
-                        💻
-                    </div>
-
-
-                    <h3>
-                        HDCA Certificate
-                    </h3>
-
-
-                    <p>
-
-                        Completed HDCA and gained knowledge
-                        in computer applications and software skills.
-
-                    </p>
-
-
-                    <a
-                        href="csc1.jpg"
-                        target="_blank"
-                        class="certificate-button"
-                    >
-                        View Certificate →
-                    </a>
-
-                </div>
-
-
-
-                <!-- VIEW CERTIFICATE -->
-
-                <div class="certificate-card">
-
-                    <div class="certificate-top">
-
-                        <span class="certificate-number">
-                            02
-                        </span>
-
-                        <span class="certificate-status">
-                            CERTIFICATE
-                        </span>
-
-                    </div>
-
-
-                    <div class="certificate-icon">
-                        📜
-                    </div>
-
-
-                    <h3>
-                        VIEW Certificate
-                    </h3>
-
-
-                    <p>
-
-                        Certificate from my computer learning
-                        and development journey.
-
-                    </p>
-
-
-                    <a
-                        href="csc2.jpg"
-                        target="_blank"
-                        class="certificate-button"
-                    >
-                        View Certificate →
-                    </a>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =================================================
-             CONTACT
-        ================================================== -->
-
-        <section id="contact" class="section">
-
-            <div class="section-heading">
-
-                <span>07 — CONTACT</span>
-
-                <h2>Let's Connect</h2>
-
-                <p>
-                    Feel free to connect with me through the links below.
-                </p>
-
-            </div>
-
-
-            <div class="contact-card">
-
-
-                <!-- PHONE -->
-
-                <a
-                    href="tel:9360784058"
-                    class="contact-item"
-                >
-
-                    <div class="contact-icon">
-                        ☎
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Phone
-                        </span>
-
-                        <strong>
-                            9360784058
-                        </strong>
-
-                    </div>
-
-                </a>
-
-
-
-                <!-- EMAIL -->
-
-                <a
-                    href="mailto:bavyas2009@gmail.com"
-                    class="contact-item"
-                >
-
-                    <div class="contact-icon">
-                        ✉
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Email
-                        </span>
-
-                        <strong>
-                            bavyas2009@gmail.com
-                        </strong>
-
-                    </div>
-
-                </a>
-
-
-
-                <!-- GITHUB -->
-
-                <a
-                    href="https://github.com/bavyasri-code07"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item"
-                >
-
-                    <div class="contact-icon">
-                        GH
-                    </div>
-
-                    <div>
-
-                        <span>
-                            GitHub
-                        </span>
-
-                        <strong>
-                            bavyasri-code07
-                        </strong>
-
-                    </div>
-
-                </a>
-
-
-
-                <!-- INSTAGRAM -->
-
-                <a
-                    href="https://www.instagram.com/little.Wish.digital/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="contact-item"
-                >
-
-                    <div class="contact-icon">
-                        IG
-                    </div>
-
-                    <div>
-
-                        <span>
-                            Little Wish Digital
-                        </span>
-
-                        <strong>
-                            Instagram
-                        </strong>
-
-                    </div>
-
-                </a>
-
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
-
-    <footer>
-
-        <div class="footer-line"></div>
-
-        <p>
-            © 2026 Bavya Sri · BCA First Year Student
-        </p>
-
-        <p class="footer-small">
-            Learning • Creating • Growing
-        </p>
-
-    </footer>
-
-
-
-    <!-- =====================================================
-         JAVASCRIPT
-    ====================================================== -->
-
-    <script src="script.js"></script>
-
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="navbar">
+ <a href="#home" class="logo">Bavya Sri</a>
+ <nav class="nav-links" id="navLinks">
+  <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#current-work">Current Work</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+ </nav>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+ <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#current-work">Current Work</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="hero">
+ <div>
+  <p class="greet">👋 <span id="typed"></span><span class="cursor">&nbsp;</span></p>
+  <h1>BCA Student &amp;<br><span>Digital Creator</span></h1>
+  <p class="hero-description">Learning Computer Science, Programming, Web Development and Artificial Intelligence.</p>
+  <div class="hero-buttons">
+   <a href="#about" class="btn white">Explore My Portfolio</a>
+   <a href="#contact" class="btn secondary">Contact Me</a>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+ <div class="section-heading"><h2>About Me</h2></div>
+ <div class="card" data-tilt>
+  <h3>Hi, I am Bavya Sri.</h3>
+  <p>I am a BCA first year student at DON BOSCO COLLEGE, Dharmapuri who is interested in computer programming, web development and artificial intelligence.</p>
+  <p>I enjoy learning AI, exploring new technologies and creating creative projects while improving my technological skills step by step.</p>
+ </div>
+ <div class="card cube-card">
+  <canvas id="cube" aria-label="Interactive 3D cube. Drag to spin it."></canvas>
+  <p class="cube-hint">Drag the cube to play with it</p>
+ </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="reveal">
+ <div class="section-heading"><h2>Education</h2></div>
+ <div class="grid2">
+  <div class="card education-card" data-tilt>
+   <div class="education-icon">🎓</div>
+   <div>
+    <span class="education-label">CURRENTLY STUDYING</span>
+    <h3>BCA — First Year</h3>
+    <h4>Dharmapuri</h4>
+    <p>Currently pursuing Bachelor of Computer Applications and learning programming, computer fundamentals and web technology.</p>
+   </div>
+  </div>
+  <div class="card education-card" data-tilt>
+   <div class="education-icon">💻</div>
+   <div>
+    <span class="education-label">HDCA — COMPLETED</span>
+    <h3>Computer Application &amp; Software Skills</h3>
+    <h4>CSC Computer Software College, Dharmapuri</h4>
+    <p>Completed computer application training and gained knowledge in computer applications and software skills.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+ <div class="section-heading"><h2>My Skills</h2></div>
+ <div class="skills-grid">
+  <div class="card skill-card" data-tilt><div class="skill-icon">HTML</div><h3>HTML</h3><p>Web page structure and development</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">CSS</div><h3>CSS</h3><p>Creative UI and responsive design</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">JS</div><h3>JavaScript</h3><p>Interactive web experiences</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">C</div><h3>C</h3><p>Programming fundamentals</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">C++</div><h3>C++</h3><p>Programming and problem solving</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">PY</div><h3>Python</h3><p>Programming and learning projects</p></div>
+  <div class="card skill-card" data-tilt><div class="skill-icon">AI</div><h3>Artificial Intelligence</h3><p>AI learning and exploring new technologies</p></div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+ <div class="section-heading">
+  <h2>My Projects</h2>
+  <p>Creative web projects and interactive applications I have built while learning.</p>
+ </div>
+ <div class="projects-list">
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">WEB GAME</span><h3>Kuil2game.html</h3><p>An interactive browser-based game project created using web technologies.</p></div>
+   <a href="kuil2game.html" class="btn primary">Open Project →</a>
+  </div>
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">CREATIVE GAME</span><h3>Makeup Game</h3><p>A creative interactive game project developed as a web experience.</p></div>
+   <a href="mackup.html" class="btn primary">Open Project →</a>
+  </div>
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">WEB APPLICATION</span><h3>Calculator</h3><p>An interactive calculator created using HTML, CSS and JavaScript.</p></div>
+   <a href="calc.html" class="btn primary">Open Project →</a>
+  </div>
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">AI / WEB PROJECT</span><h3>AI Game</h3><p>An interactive AI-based creative web project.</p></div>
+   <a href="ai-game.html" class="btn primary">Open Project →</a>
+  </div>
+ </div>
+</section>
+
+<!-- CURRENT WORK -->
+<section id="current-work" class="reveal">
+ <div class="section-heading"><h2>Little Wish Digital</h2></div>
+ <div class="current-work-card">
+  <div class="card" data-tilt>
+   <div class="active-badge"><i></i>CURRENTLY ACTIVE</div>
+   <span class="work-role">Founder &amp; Digital Creator</span>
+   <span class="work-year">2026 — Present</span>
+   <h3>Little Wish Digital</h3>
+   <p>I am currently running my own digital creativity business alongside my BCA studies.</p>
+   <p>I create personalized websites, digital invitations, memory websites and creative digital content based on client requirements.</p>
+   <div class="work-tags"><span>Personalized Websites</span><span>Digital Invitations</span><span>Memory Websites</span><span>Digital Content</span></div>
+   <a href="https://www.instagram.com/little.Wish.digital/" target="_blank" rel="noopener noreferrer" class="btn primary">Visit Little Wish Digital →</a>
+  </div>
+  <div class="work-visual">
+   <div class="work-logo-card">
+    <div class="lw-logo">LW</div>
+    <h4>Little Wish Digital</h4>
+    <p style="color:var(--muted)">Beautiful Memories,<br>Beautifully Digital.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="reveal">
+ <div class="section-heading">
+  <h2>My Certificates</h2>
+  <p>Certificates from my computer learning journey.</p>
+ </div>
+ <div class="projects-list">
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">HDCA COMPLETED</span><h3>HDCA Certificate</h3><p>Completed HDCA and gained knowledge in computer applications and software skills.</p></div>
+   <button type="button" class="btn primary cert-open" data-n="1">View Certificate →</button>
+  </div>
+  <div class="card project-card" data-tilt>
+   <div><span class="tag">CERTIFICATE</span><h3>VIEW Certificate</h3><p>Certificate from my computer learning and development journey.</p></div>
+   <button type="button" class="btn primary cert-open" data-n="2">View Certificate →</button>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+ <div class="section-heading">
+  <h2>Let's Connect</h2>
+  <p>Feel free to connect with me through the links below.</p>
+ </div>
+ <div class="contact-card">
+  <a href="tel:9360784058" class="card contact-item" data-tilt>
+   <div class="contact-icon">☎</div><div><span>Phone</span><strong>9360784058</strong></div>
+  </a>
+  <a href="mailto:bavyas2009@gmail.com" class="card contact-item" data-tilt>
+   <div class="contact-icon">✉</div><div><span>Email</span><strong>bavyas2009@gmail.com</strong></div>
+  </a>
+  <a href="https://github.com/bavyasri-code07" target="_blank" rel="noopener noreferrer" class="card contact-item" data-tilt>
+   <div class="contact-icon">GH</div><div><span>GitHub</span><strong>bavyasri-code07</strong></div>
+  </a>
+  <a href="https://www.instagram.com/little.Wish.digital/" target="_blank" rel="noopener noreferrer" class="card contact-item" data-tilt>
+   <div class="contact-icon">IG</div><div><span>Instagram</span><strong>little.Wish.digital</strong></div>
+  </a>
+ </div>
+ <form class="card msg-card" id="msgForm">
+  <h3>Send me a message</h3>
+  <label for="fName">Your name</label>
+  <input id="fName" required autocomplete="name">
+  <label for="fEmail">Your email (optional)</label>
+  <input id="fEmail" type="email" autocomplete="email">
+  <label for="fMsg">Message</label>
+  <textarea id="fMsg" required></textarea>
+  <button type="submit" class="btn primary">Send Message</button>
+  <p id="msgNote" role="status"></p>
+ </form>
+</section>
+
+</main>
+
+<!-- CERTIFICATE VIEWER -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate">
+ <div class="lb-box">
+  <span class="tag" id="lbCount"></span>
+  <h3 id="lbTitle"></h3><p id="lbSub"></p>
+  <div class="lb-frame"><img id="lbImg" alt=""></div>
+  <p id="lbErr"></p>
+  <div class="lb-nav">
+   <button type="button" class="btn secondary" id="lbPrev">← Previous</button>
+   <button type="button" class="btn primary" id="lbClose">Close</button>
+   <button type="button" class="btn secondary" id="lbNext">Next →</button>
+  </div>
+ </div>
+</div>
+
+<footer>© 2026 Bavya Sri. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* MENU */
+const mm=document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+/* TYPED GREETING */
+(function(){
+ const el=document.getElementById('typed'),txt="Hi, I'm Bavya Sri";
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;return}
+ let i=0;(function step(){el.textContent=txt.slice(0,i++);if(i<=txt.length)setTimeout(step,85)})();
+})();
+
+/* SECTION REVEAL + ACTIVE NAV */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('#navLinks a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+
+/* CARD TILT */
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+ el.addEventListener('pointermove',e=>{
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.setProperty('--ry',(x*14)+'deg');el.style.setProperty('--rx',(-y*14)+'deg');
+ });
+ ['pointerleave','pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{
+  el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');
+ }));
+});
+
+/* CERTIFICATE VIEWER (opens inside this page, back button closes it) */
+const CERTS=[
+ {img:'csc1.jpg',t:'HDCA Certificate',s:'Completed HDCA at CSC Computer Software College, Dharmapuri'},
+ {img:'csc2.jpg',t:'VIEW Certificate',s:'Certificate from my computer learning and development journey'}
+];
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbErr=document.getElementById('lbErr');
+let ci=0;
+lbImg.onload=()=>{lbErr.style.display='none'};
+lbImg.onerror=()=>{lbErr.style.display='block';lbErr.textContent='Image not found: '+lbImg.getAttribute('src')+' — check this file name in GitHub.'};
+function showCert(i){
+ ci=(i+CERTS.length)%CERTS.length;const c=CERTS[ci];
+ lbImg.src=c.img;lbImg.alt=c.t;
+ document.getElementById('lbTitle').textContent=c.t;
+ document.getElementById('lbSub').textContent=c.s;
+ document.getElementById('lbCount').textContent='Certificate '+(ci+1)+' of '+CERTS.length;
+ lbImg.classList.remove('pop');void lbImg.offsetWidth;lbImg.classList.add('pop');
+}
+function route(){
+ const m=/^#cert(\d)$/.exec(location.hash);
+ if(m&&CERTS[m[1]-1]){showCert(m[1]-1);lb.classList.add('open');document.body.style.overflow='hidden';lb.scrollTop=0}
+ else{lb.classList.remove('open');document.body.style.overflow=''}
+}
+const go=n=>{location.hash='cert'+(((n%CERTS.length)+CERTS.length)%CERTS.length+1)};
+document.querySelectorAll('.cert-open').forEach(b=>b.addEventListener('click',()=>{location.hash='cert'+b.dataset.n}));
+document.getElementById('lbClose').addEventListener('click',()=>{location.hash='certificates'});
+document.getElementById('lbPrev').addEventListener('click',()=>go(ci-1));
+document.getElementById('lbNext').addEventListener('click',()=>go(ci+1));
+addEventListener('keydown',e=>{
+ if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')location.hash='certificates';
+ if(e.key==='ArrowRight')go(ci+1);
+ if(e.key==='ArrowLeft')go(ci-1);
+});
+addEventListener('hashchange',route);route();
+
+/* SEND MESSAGE (opens the visitor's email app, addressed to Bavya) */
+document.getElementById('msgForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('fName').value.trim(),em=document.getElementById('fEmail').value.trim(),m=document.getElementById('fMsg').value.trim();
+ const body=m+'\n\n- '+n+(em?' ('+em+')':'');
+ location.href='mailto:bavyas2009@gmail.com?subject='+encodeURIComponent('Message from '+n+' via portfolio')+'&body='+encodeURIComponent(body);
+ document.getElementById('msgNote').textContent='Your email app is opening. Press send there to deliver your message.';
+});
+
+/* PLAYABLE 3D CUBE (About section) */
+(function(){
+ if(!window.THREE)return;
+ const cv=document.getElementById('cube');
+ let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+ r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,50);cam.position.z=6.2;
+ sc.add(new THREE.AmbientLight(0x6688ff,.6));
+ const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(3,4,5);sc.add(key);
+ const p1=new THREE.PointLight(0x22d3ee,1.8,14),p2=new THREE.PointLight(0x6d5cff,1.8,14);sc.add(p1,p2);
+ function face(txt){
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,256,256);gr.addColorStop(0,'#0f2a6b');gr.addColorStop(1,'#050b1f');
+  g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.strokeStyle='#3b82f6';g.lineWidth=10;g.strokeRect(10,10,236,236);
+  g.fillStyle='#eaf2ff';g.font='bold '+(txt.length>3?60:88)+'px system-ui,sans-serif';
+  g.textAlign='center';g.textBaseline='middle';g.shadowColor='#3b82f6';g.shadowBlur=24;g.fillText(txt,128,134);
+  return new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),metalness:.35,roughness:.35});
+ }
+ const cube=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),['HTML','CSS','JS','C++','PY','AI'].map(face));
+ cube.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.02,2.02,2.02)),new THREE.LineBasicMaterial({color:0x60a5fa})));
+ sc.add(cube);
+ const minis=[0x3b82f6,0x22d3ee,0x8b5cf6].map(col=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.4),new THREE.MeshStandardMaterial({color:col,metalness:.5,roughness:.3}));
+  sc.add(m);return m;
+ });
+ let vx=.004,vy=.008,drag=false,lx=0,ly=0,pulse=0,vis=true;
+ cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);pulse=1});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.012;vx=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=false}));
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size();addEventListener('resize',size);
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ (function loop(ms){
+  requestAnimationFrame(loop);if(!vis)return;
+  const t=ms*.001;
+  if(drag){vx*=.8;vy*=.8}else{vx+=(.004-vx)*.02;vy+=(.008-vy)*.02}
+  cube.rotation.y+=vy;cube.rotation.x+=vx;
+  pulse*=.92;cube.scale.setScalar(1+pulse*.08);
+  p1.position.set(Math.cos(t)*4,Math.sin(t*.8)*2,3);
+  p2.position.set(-Math.cos(t*.7)*4,-Math.sin(t)*2,3);
+  minis.forEach((m,i)=>{const a=t*(.8+i*.3)+i*2.1;m.position.set(Math.cos(a)*2.9,Math.sin(a*1.3)*1.2,Math.sin(a)*2.9);m.rotation.x=a;m.rotation.y=a*1.4});
+  r.render(sc,cam);
+ })(0);
+})();
+
+/* 3D BACKGROUND: glowing Earth + stars (kept last so it can never block the buttons above) */
+(function(){
+ if(!window.THREE)return;
+ const cv=document.getElementById('bg');
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ const scene=new THREE.Scene();
+ const cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.z=7;
+ const V='varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+ const earth=new THREE.Group();scene.add(earth);
+ earth.add(new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.ShaderMaterial({vertexShader:V,
+  fragmentShader:'varying vec3 n;void main(){float i=pow(1.-max(dot(n,vec3(0.,0.,1.)),0.),3.);gl_FragColor=vec4(vec3(0.,.02,.07)+vec3(.15,.5,1.)*i*1.5,1.);}'})));
+ const atmo=new THREE.Mesh(new THREE.SphereGeometry(1.12,64,64),new THREE.ShaderMaterial({vertexShader:V,
+  fragmentShader:'varying vec3 n;void main(){float i=clamp(pow(.72-dot(n,vec3(0.,0.,1.)),3.),0.,1.);gl_FragColor=vec4(.25,.6,1.,1.)*i*1.7;}',
+  side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));
+ earth.add(atmo);
+ /* city lights: clusters of tiny dots on the surface */
+ const C=1500,cp=new Float32Array(C*3);
+ for(let k=0;k<C;){
+  const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),cx=Math.sin(b)*Math.cos(a),cy=Math.cos(b),cz=Math.sin(b)*Math.sin(a);
+  for(let j=0;j<30&&k<C;j++,k++){
+   const x=cx+(Math.random()-.5)*.16,y=cy+(Math.random()-.5)*.16,z=cz+(Math.random()-.5)*.16,l=Math.hypot(x,y,z)||1;
+   cp[k*3]=x/l*1.003;cp[k*3+1]=y/l*1.003;cp[k*3+2]=z/l*1.003;
+  }
+ }
+ const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(cp,3));
+ earth.add(new THREE.Points(cg,new THREE.PointsMaterial({color:0xffd98a,size:.03,transparent:true,opacity:.9})));
+ earth.rotation.z=.25;
+ /* stars */
+ const N=innerWidth<700?400:1000,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=(Math.random()-.5)*30;pos[i*3+2]=-Math.random()*14}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbcd4ff,size:.045,transparent:true,opacity:.85}));
+ scene.add(stars);
+ let R=6,baseY=-7.6;
+ function resize(){
+  const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  R=w/h<1?3.4:6;baseY=-1.7-R;earth.scale.setScalar(R);
+ }
+ resize();addEventListener('resize',resize);
+ let mx=0,my=0;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const clock=new THREE.Clock();
+ function tick(){
+  const t=clock.getElapsedTime(),sy=scrollY;
+  earth.rotation.y=t*.05+sy*.0009;
+  earth.position.y=baseY+Math.sin(t*.4)*.04;
+  stars.rotation.y=t*.01+sy*.0003;stars.rotation.x=sy*.00015;
+  cam.position.x+=(mx*.6-cam.position.x)*.05;
+  cam.position.y+=(-my*.4-cam.position.y)*.05;
+  cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+  if(!still)requestAnimationFrame(tick);
+ }
+ tick();
+})();
+</script>
 </body>
 </html>
